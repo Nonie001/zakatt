@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ต้นแบบหน้าแรก | Zakat Sheikhul Islam Thailand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #12332d; --muted: #47635c; --pine: #0f5145; --pine-deep: #0a3d34;
+  --foam: #d5e9e0; --mist: #eff6f2; --mango: #f6b93b; --white: #fff;
+  --head: "Bai Jamjuree", Thonburi, "Leelawadee UI", sans-serif;
+  --body: "IBM Plex Sans Thai Looped", Thonburi, "Leelawadee UI", sans-serif;
+  --gap: clamp(3.5rem, 8vw, 6.5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 1.0625rem/1.75 var(--body); color: var(--ink); background: var(--white); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.4; }
+h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); }
+h3 { font-size: 1.2rem; font-weight: 600; }
+h2 + p, h3 + p, h3 + span { margin-top: .4rem; }
+h3 + span { display: block; }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+button, a, select { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--white); }
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: var(--gap); }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--white); padding: .75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nw { white-space: nowrap; }
+.muted { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.4rem; border-radius: .4rem;
+  font-family: var(--head); font-weight: 600; text-decoration: none; background: var(--mango); color: var(--ink); transition: background .2s; }
+.btn:hover { background: #ffcd62; }
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: .3em; }
+.split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; margin-bottom: 2rem; }
+.proto { background: var(--ink); color: var(--white); font-size: .9rem; padding: .5rem 0; }
+
+/* ช่องรอภาพจริง */
+.slot { display: grid; place-items: center; background: var(--foam); color: var(--pine); border-radius: .4rem; position: relative; overflow: hidden; }
+.slot > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45; }
+.slot > span { position: relative; background: var(--white); padding: .2rem .75rem; border-radius: .25rem; font-size: .9rem; }
+
+/* ส่วนหัว */
+header { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 1px solid var(--foam); }
+.bar { display: flex; align-items: center; gap: 1rem; min-height: 4.75rem; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; line-height: 1.35; }
+.brand b { font-family: var(--head); font-size: 1.15rem; display: block; }
+.brand small { font-size: .8rem; color: var(--muted); }
+.logo { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 1.5px dashed var(--pine); border-radius: .3rem; font-size: .75rem; }
+nav ul { display: flex; gap: .25rem; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; text-decoration: none; border-radius: .3rem; }
+nav a:hover { background: var(--mist); }
+nav a[aria-current] { font-weight: 600; box-shadow: inset 0 -3px var(--mango); border-radius: 0; }
+.only-menu { display: none; }
+.menu { display: none; min-height: 2.75rem; padding: 0 1rem; background: none; border: 1.5px solid var(--pine); border-radius: .4rem; }
+
+/* โปสเตอร์ */
+.posters { background: var(--pine); color: var(--white); position: relative; }
+.posters :focus-visible { outline-color: var(--mango); box-shadow: none; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.poster { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.poster .wrap { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); padding-block: clamp(2.5rem, 5vw, 4rem) 6.5rem; height: 100%; }
+.poster h1, .poster h2 { font-size: clamp(2.1rem, 5vw, 3.7rem); line-height: 1.32; }
+.poster p { margin: 1rem 0 1.75rem; max-width: 30rem; font-size: 1.125rem; color: #e1f0ea; }
+.art { width: 100%; max-height: 26rem; }
+.art .s { fill: #2b7666; }
+.art .gold { fill: var(--mango); }
+.art text { font: 700 30px var(--head); fill: var(--ink); text-anchor: middle; }
+.controls { position: absolute; inset: auto 0 1.5rem; }
+.controls .wrap { display: flex; gap: .5rem; align-items: center; }
+.controls button { min-width: 2.75rem; min-height: 2.75rem; border: 1.5px solid #8fc0b1; border-radius: .4rem; background: var(--pine); color: var(--white); padding: 0 .9rem; white-space: nowrap; }
+.controls button:hover { background: var(--pine-deep); }
+.controls output { margin-left: .5rem; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .one { animation: give 1.2s .5s both ease-out; }
+  @keyframes give { from { fill: #2b7666; } }
+}
+
+/* จ่ายซะกาต */
+.pay { background: var(--mist); }
+.pay .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem 4rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.pay .btn { margin-top: 1.25rem; background: var(--pine); color: var(--white); }
+.pay .btn:hover { background: var(--pine-deep); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--pine); padding-top: 1rem; }
+.steps h3::before { content: counter(s) ". "; }
+
+/* สาร */
+.message { display: grid; grid-template-columns: minmax(0, 19rem) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.message .slot { aspect-ratio: 4 / 5; border-radius: 9.5rem 9.5rem .4rem .4rem; }
+.message blockquote { margin: 1.25rem 0 1rem; font: 500 clamp(1.25rem, 2.4vw, 1.65rem)/1.75 var(--head); max-width: 38rem; }
+
+/* ข่าว */
+.news { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem 3.5rem; }
+.news .slot { aspect-ratio: 16 / 9; margin-bottom: 1.25rem; }
+.news .lead h3 { font-size: 1.5rem; }
+.rows li { padding: 1.25rem 0; border-bottom: 1px solid var(--foam); }
+.rows li:first-child { padding-top: 0; }
+.rows a { display: block; text-decoration: none; }
+.rows a:hover h3, .lead a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.lead a { text-decoration: none; }
+.small { font-size: .95rem; }
+
+/* ผลกระทบ */
+.impact { background: var(--mango); }
+.impact p.big { font: 600 clamp(1.6rem, 4.3vw, 3.1rem)/1.65 var(--head); max-width: 60rem; margin: 1rem 0 1.5rem; }
+.num { white-space: nowrap; border-bottom: 3px dashed var(--ink); }
+
+/* แผนที่ */
+.area { display: grid; grid-template-columns: 1fr minmax(0, 27rem); gap: 2.5rem 5rem; align-items: center; }
+.area select { display: block; width: 100%; max-width: 22rem; min-height: 3rem; margin-top: .4rem; padding: 0 .75rem; border: 1.5px solid var(--pine); border-radius: .4rem; background: var(--white); }
+.area label { display: block; margin-top: 1.75rem; font-weight: 600; }
+.info { margin-top: 1.25rem; padding: 1.1rem 1.25rem; background: var(--mist); max-width: 22rem; border-radius: .4rem; min-height: 6.5rem; }
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-size: .95rem; }
+.key i { display: inline-block; width: 1rem; height: 1rem; border-radius: .2rem; margin-right: .5rem; vertical-align: -.1rem; background: var(--foam); }
+.key .on { background: var(--pine); }
+.map { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.map button { aspect-ratio: 1; padding: 0; border: 0; border-radius: .25rem; background: var(--foam); font: 600 clamp(.68rem, 2.6vw, .85rem)/1 var(--head); }
+.map button.on { background: var(--pine); color: var(--white); }
+.map button:hover { box-shadow: 0 0 0 2px var(--ink); }
+.map button.sel { background: var(--mango); color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+
+/* บทความและวิดีโอ */
+.media { background: var(--mist); }
+.media .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 4rem; }
+.media h2 { margin-bottom: 1.5rem; }
+.media .rows li { border-color: #bfdbd0; }
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--pine); color: #2b7666; margin-bottom: 1.25rem; }
+.video .play { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--mango); display: grid; place-items: center; transition: background .2s; }
+.video:hover .play { background: #ffcd62; }
+
+/* ติดต่อ */
+footer { background: var(--pine-deep); color: var(--white); }
+footer :focus-visible { outline-color: var(--mango); box-shadow: none; }
+footer .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem 4rem; padding-block: var(--gap) 3rem; }
+footer dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+footer dt { font-family: var(--head); font-weight: 600; }
+footer dd, footer p { color: #cfe4dc; }
+
+.toast { position: fixed; inset: auto 1rem 1.25rem; margin: auto; width: fit-content; max-width: calc(100% - 2rem); z-index: 10; background: var(--ink); color: var(--white); border: 2px solid var(--mango); padding: .75rem 1.25rem; border-radius: .4rem; }
+.toast:empty { display: none; }
+
+@media (max-width: 60rem) {
+  .menu { display: block; }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--white); border-bottom: 1px solid var(--foam); padding: .5rem 1.25rem 1rem; }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; }
+  .pay .wrap, .media .wrap, .news, footer .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 48rem) {
+  .bar > .btn { display: none; }
+  .only-menu { display: block; }
+  .poster .wrap { grid-template-columns: 1fr; align-content: start; }
+  .art { max-height: 15rem; }
+  .steps, .message, .area { grid-template-columns: 1fr; }
+  .message .slot { width: min(100%, 15rem); }
+}
+@media (max-width: 30rem) {
+  footer dl { grid-template-columns: 1fr; }
+  .brand small { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 100 100"><path d="M18 18h64v64H18z"/><path d="M18 18h64v64H18z" transform="rotate(45 50 50)"/></symbol>
+  <pattern id="tiles" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 12h32v32H12z"/><path d="M12 12h32v32H12z" transform="rotate(45 28 28)"/></g></pattern>
+</svg>
+
+<div class="proto"><div class="wrap">ต้นแบบเพื่อดูดีไซน์ ข้อความ ตัวเลข และพื้นที่ที่ระบุว่าตัวอย่างยังไม่ใช่ข้อมูลจริง</div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#main"><span class="logo" aria-hidden="true">โลโก้</span><span><b>กองซะกาต</b><small>Zakat Sheikhul Islam Thailand</small></span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">เมนู</button>
+    <nav id="nav" aria-label="เมนูหลัก"><ul>
+      <li><a href="#main" aria-current="page">หน้าแรก</a></li>
+      <li><a href="#" data-soon>ซะกาตขับเคลื่อน</a></li>
+      <li><a href="#" data-soon>ซะกาตส่วนร่วม</a></li>
+      <li><a href="#" data-soon>ซะกาตข้อมูล</a></li>
+      <li class="only-menu"><a href="#" data-soon>จ่ายซะกาต</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul></nav>
+    <a class="btn" href="#" data-soon>จ่ายซะกาต</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="posters" aria-roledescription="carousel" aria-label="โปสเตอร์">
+    <div class="track" tabindex="0" aria-label="เลื่อนดูโปสเตอร์">
+      <div class="poster"><div class="wrap">
+        <div><h1>หนึ่งในสี่สิบของคุณ <span class="nw">คือสิทธิ์ของผู้อื่น</span></h1>
+          <p>ซะกาตทรัพย์สินคิดเป็นร้อยละ 2.5 เมื่อครบเงื่อนไข ตรวจสอบยอดของคุณ แล้วโอนเข้าบัญชีกองซะกาตได้ด้วยตนเอง</p>
+          <a class="btn" href="#" data-soon>คำนวณซะกาต</a></div>
+        <svg class="art" id="art40" viewBox="0 0 800 500" role="img" aria-label="ดาวแปดแฉก 40 ดวง หนึ่งดวงเป็นสีทอง"></svg>
+      </div></div>
+      <div class="poster"><div class="wrap">
+        <div><h2>ส่งถึงผู้มีสิทธิ์รับ ทั้งแปดจำพวก</h2>
+          <p>ทุกคำขอผ่านการตรวจเอกสาร สัมภาษณ์ และพิจารณาอัศนาฟ ก่อนอนุมัติความช่วยเหลือ</p>
+          <a class="btn" href="#" data-soon>ดูวิธีกลั่นกรอง</a></div>
+        <svg class="art" id="art8" viewBox="0 0 500 500" role="img" aria-label="ลายดาวประกอบจากแปดกลีบ"></svg>
+      </div></div>
+      <div class="poster"><div class="wrap">
+        <div><h2>ช่วยเหลือแล้ว เรายังกลับไปติดตาม</h2>
+          <p>เจ้าหน้าที่ติดตามผลหลังช่วยเหลือในเดือนที่ 1, 3, 6, 9 และ 12</p>
+          <a class="btn" href="#impact">ดูผลของซะกาต</a></div>
+        <svg class="art" id="art12" viewBox="0 0 640 420" role="img" aria-label="รอบติดตามผลเดือนที่ 1, 3, 6, 9 และ 12"></svg>
+      </div></div>
+    </div>
+    <div class="controls"><div class="wrap">
+      <button type="button" id="prev">ก่อนหน้า</button>
+      <button type="button" id="next">ถัดไป</button>
+      <button type="button" id="pause">หยุด</button>
+      <output id="pos">1 จาก 3</output>
+    </div></div>
+  </section>
+
+  <section class="pay"><div class="wrap">
+    <div><h2>จ่ายซะกาต<span class="nw">ด้วยการโอน</span></h2><a class="btn" href="#" data-soon>ไปหน้าจ่ายซะกาต</a></div>
+    <ol class="steps">
+      <li><h3>คำนวณ</h3><p class="muted">เลือกประเภทซะกาตและกรอกยอดทรัพย์สิน</p></li>
+      <li><h3>โอน</h3><p class="muted">โอนเข้าบัญชีที่แสดงในหน้าจ่ายซะกาต</p></li>
+      <li><h3>ขอใบเสร็จ</h3><p class="muted">กรอกแบบฟอร์ม เจ้าหน้าที่ตรวจยอดและออกใบเสร็จให้</p></li>
+    </ol>
+  </div></section>
+
+  <section class="section"><div class="wrap message">
+    <div class="slot"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#tiles)"/></svg><span>ภาพจุฬาราชมนตรี</span></div>
+    <div><h2>ข้อความจากจุฬาราชมนตรี</h2>
+      <blockquote>พื้นที่สำหรับข้อความจริงจากจุฬาราชมนตรี ความยาวที่เหมาะสมประมาณสองถึงสามประโยค เพื่อให้อ่านจบได้ในหน้าแรก</blockquote>
+      <p class="muted">ชื่อและตำแหน่ง รอผู้ว่าจ้างยืนยัน</p>
+      <a class="link" href="#" data-soon>อ่านสารฉบับเต็ม</a></div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="split"><h2>ข่าวเด่น</h2><a class="link" href="#" data-soon>ดูข่าวทั้งหมด</a></div>
+    <div class="news">
+      <article class="lead"><div class="slot"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#tiles)"/></svg><span>ภาพข่าว</span></div>
+        <h3><a href="#" data-soon>ตัวอย่างข่าวหลัก: กองซะกาตลงพื้นที่เยี่ยมครัวเรือนที่ได้รับความช่วยเหลือ</a></h3>
+        <p class="muted">คำโปรยข่าวสรุปว่าเกิดอะไรขึ้น ที่ไหน และใครได้รับประโยชน์ ความยาวไม่เกินสองบรรทัด</p></article>
+      <ul class="rows">
+        <li><a href="#" data-soon><h3>ตัวอย่างข่าว: ประกาศกำหนดการรับซะกาตประจำปี</h3><span class="muted small">วันที่เผยแพร่</span></a></li>
+        <li><a href="#" data-soon><h3>ตัวอย่างข่าว: อบรมอาสาสมัครสำหรับการลงพื้นที่</h3><span class="muted small">วันที่เผยแพร่</span></a></li>
+        <li><a href="#" data-soon><h3>ตัวอย่างข่าว: เผยแพร่รายงานผลการดำเนินงานรายไตรมาส</h3><span class="muted small">วันที่เผยแพร่</span></a></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="impact section" id="impact"><div class="wrap">
+    <h2>ผลของซะกาต</h2>
+    <p class="big">ในปี <span class="num">0000</span> ซะกาต <span class="num">0,000,000 บาท</span> ส่งถึง <span class="num">0,000 ครัวเรือน</span> ใน <span class="num">00 จังหวัด</span></p>
+    <p>ช่องที่มีเส้นประรอตัวเลขจริงจากกองซะกาต</p>
+    <a class="link" href="#" data-soon>อ่านรายงานผลการดำเนินงาน</a>
+  </div></section>
+
+  <section class="section"><div class="wrap area">
+    <div><h2>พื้นที่ดำเนินงาน</h2>
+      <p class="muted">หนึ่งช่องคือหนึ่งจังหวัด วางตามตำแหน่งโดยประมาณ กดที่ช่องหรือเลือกชื่อจังหวัดเพื่อดูรายละเอียด</p>
+      <label for="prov">จังหวัด</label><select id="prov"><option value="">เลือกจังหวัด</option></select>
+      <div class="info" id="info" aria-live="polite">เลือกจังหวัดเพื่อดูสถานะการดำเนินงาน</div>
+      <p class="key"><span><i class="on"></i>มีการดำเนินงาน (ตัวอย่าง)</span><span><i></i>ยังไม่มีข้อมูล</span></p></div>
+    <!-- แผนที่ใช้เมาส์/นิ้ว ส่วนคีย์บอร์ดและโปรแกรมอ่านจอใช้ช่องเลือกจังหวัดแทน -->
+    <div class="map" id="map" aria-hidden="true"></div>
+  </div></section>
+
+  <section class="media section"><div class="wrap">
+    <div><h2>บทความ</h2><ul class="rows">
+      <li><a href="#" data-soon><h3>ตัวอย่างบทความ: ซะกาตต่างจากการบริจาคทั่วไปอย่างไร</h3><span class="muted">คำโปรยบทความหนึ่งบรรทัด</span></a></li>
+      <li><a href="#" data-soon><h3>ตัวอย่างบทความ: เตรียมข้อมูลอะไรบ้างก่อนคำนวณซะกาต</h3><span class="muted">คำโปรยบทความหนึ่งบรรทัด</span></a></li>
+      <li><a href="#" data-soon><h3>ตัวอย่างบทความ: รู้จักอัศนาฟ ผู้มีสิทธิ์รับซะกาต</h3><span class="muted">คำโปรยบทความหนึ่งบรรทัด</span></a></li>
+    </ul><a class="link" href="#" data-soon>ดูบทความทั้งหมด</a></div>
+    <div><h2>วิดีโอ</h2>
+      <button type="button" class="video slot" data-soon aria-label="เล่นวิดีโอตัวอย่าง"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#tiles)"/></svg>
+        <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#12332d" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></button>
+      <h3>ตัวอย่างวิดีโอ: หนึ่งวันกับทีมลงพื้นที่</h3>
+      <a class="link" href="#" data-soon>ดูวิดีโอทั้งหมด</a></div>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div><h2>ติดต่อกองซะกาต</h2><p>สอบถามเรื่องการจ่ายซะกาต ใบเสร็จ หรือการขอรับความช่วยเหลือ</p></div>
+  <dl>
+    <div><dt>ที่อยู่</dt><dd>รอข้อมูลจากผู้ว่าจ้าง</dd></div>
+    <div><dt>โทรศัพท์</dt><dd>รอข้อมูลจากผู้ว่าจ้าง</dd></div>
+    <div><dt>อีเมล</dt><dd>รอข้อมูลจากผู้ว่าจ้าง</dd></div>
+    <div><dt>เวลาทำการ</dt><dd>รอข้อมูลจากผู้ว่าจ้าง</dd></div>
+  </dl>
+</div></footer>
+<div class="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// พจนานุกรมตัดคำไทยของเบราว์เซอร์ไม่รู้จักคำเหล่านี้ จึงตัดบรรทัดกลางคำ
+const keep = /(ซะกาต|จุฬาราชมนตรี|อัศนาฟ|รายละเอียด|ส่งถึง|เรายังกลับไปติดตาม)/;
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT,
+  n => n.parentElement.closest('script, select') || !keep.test(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+const nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+for (const n of nodes) n.replaceWith(...n.data.split(keep).flatMap((t, i) => {
+  if (i % 2 === 0) return t;
+  const span = document.createElement('span');
+  span.className = 'nw'; span.textContent = t;
+  return [document.createElement('wbr'), span, document.createElement('wbr')];
+}));
+
+// ภาพโปสเตอร์
+const star = (x, y, size, cls) => `<use href="#star" x="${x}" y="${y}" width="${size}" height="${size}" class="${cls}"/>`;
+$('#art40').innerHTML = Array.from({ length: 40 }, (_, i) => star(i % 8 * 100, Math.floor(i / 8) * 100, 100, i === 21 ? 'gold one' : 's')).join('');
+$('#art8').innerHTML = Array.from({ length: 8 }, (_, i) => `<path class="${i % 2 ? 's' : 'gold'}" d="M250 232 L202 122 L250 20 L298 122 Z" transform="rotate(${i * 45} 250 250)"/>`).join('');
+$('#art12').innerHTML = [1, 3, 6, 9, 12].map((m, i) => star(i * 125, 290 - i * 70, 140, 'gold') + `<text x="${i * 125 + 70}" y="${371 - i * 70}">${m}</text>`).join('');
+
+// โปสเตอร์เลื่อน
+const track = $('.track'), total = track.children.length;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = reduced, busy = false;
+const current = () => Math.round(track.scrollLeft / track.clientWidth);
+const go = i => track.scrollTo({ left: (i + total) % total * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+const setPaused = v => { paused = v; $('#pause').textContent = v ? 'เล่น' : 'หยุด'; };
+setPaused(paused);
+$('#prev').onclick = () => { setPaused(true); go(current() - 1); };
+$('#next').onclick = () => { setPaused(true); go(current() + 1); };
+$('#pause').onclick = () => setPaused(!paused);
+track.addEventListener('scroll', () => { $('#pos').textContent = `${current() + 1} จาก ${total}`; }, { passive: true });
+track.addEventListener('pointerdown', () => setPaused(true));
+const posters = $('.posters');
+posters.addEventListener('mouseenter', () => busy = true);
+posters.addEventListener('mouseleave', () => busy = false);
+setInterval(() => { if (!paused && !busy && !document.hidden && !posters.contains(document.activeElement)) go(current() + 1); }, 7000);
+
+// แผนที่: [ตัวย่อ, จังหวัด, แถว, คอลัมน์]
+const provinces = [
+  [0, 2, 'ชร เชียงราย|พย พะเยา|นน น่าน'],
+  [1, 0, 'มส แม่ฮ่องสอน|ชม เชียงใหม่|ลป ลำปาง|พร แพร่|อต อุตรดิตถ์||นค หนองคาย|บก บึงกาฬ'],
+  [2, 1, 'ลพ ลำพูน|สท สุโขทัย|พล พิษณุโลก|ลย เลย|นภ หนองบัวลำภู|อด อุดรธานี|สน สกลนคร|นพ นครพนม'],
+  [3, 1, 'ตก ตาก|กพ กำแพงเพชร|พจ พิจิตร|พช เพชรบูรณ์|ขก ขอนแก่น|กส กาฬสินธุ์|มห มุกดาหาร'],
+  [4, 1, 'อน อุทัยธานี|นว นครสวรรค์|ชน ชัยนาท|ลบ ลพบุรี|ชย ชัยภูมิ|มค มหาสารคาม|รอ ร้อยเอ็ด|ยส ยโสธร|อจ อำนาจเจริญ'],
+  [5, 1, 'กจ กาญจนบุรี|สพ สุพรรณบุรี|สห สิงห์บุรี|สบ สระบุรี|นม นครราชสีมา|บร บุรีรัมย์|สร สุรินทร์|ศก ศรีสะเกษ|อบ อุบลราชธานี'],
+  [6, 1, 'รบ ราชบุรี|นฐ นครปฐม|อท อ่างทอง|อย พระนครศรีอยุธยา|นย นครนายก|ปจ ปราจีนบุรี|สก สระแก้ว'],
+  [7, 1, 'พบ เพชรบุรี|สค สมุทรสาคร|นบ นนทบุรี|ปท ปทุมธานี|ฉช ฉะเชิงเทรา|ชบ ชลบุรี|จบ จันทบุรี'],
+  [8, 1, 'ปข ประจวบคีรีขันธ์|สส สมุทรสงคราม|กท กรุงเทพมหานคร|สป สมุทรปราการ||รย ระยอง|ตร ตราด'],
+  [9, 1, 'ชพ ชุมพร'],
+  [10, 0, 'รน ระนอง|สฎ สุราษฎร์ธานี'],
+  [11, 0, 'พง พังงา|กบ กระบี่|นศ นครศรีธรรมราช'],
+  [12, 0, 'ภก ภูเก็ต|ตง ตรัง|พท พัทลุง'],
+  [13, 2, 'สต สตูล|สข สงขลา|ปน ปัตตานี'],
+  [14, 4, 'ยล ยะลา|นธ นราธิวาส'],
+].flatMap(([row, col, names]) => names.split('|').map((n, i) => n && [...n.split(' '), row, col + i]).filter(Boolean));
+console.assert(provinces.length === 77 && new Set(provinces.map(p => p[0])).size === 77, 'ต้องมี 77 จังหวัดไม่ซ้ำ');
+const active = new Set(['กรุงเทพมหานคร', 'เชียงใหม่', 'สงขลา', 'ปัตตานี', 'ยะลา', 'นราธิวาส', 'สตูล']); // ตัวอย่าง
+
+for (const [abbr, name, row, col] of provinces) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.tabIndex = -1; b.textContent = abbr; b.title = name; b.dataset.name = name;
+  b.style.gridArea = `${row + 1} / ${col + 1}`;
+  b.classList.toggle('on', active.has(name));
+  b.onclick = () => pick(name);
+  $('#map').append(b);
+}
+provinces.map(p => p[1]).sort((a, b) => a.localeCompare(b, 'th')).forEach(n => $('#prov').add(new Option(n, n)));
+$('#prov').onchange = e => pick(e.target.value);
+function pick(name) {
+  $('#prov').value = name;
+  document.querySelectorAll('#map button').forEach(b => b.classList.toggle('sel', b.dataset.name === name));
+  $('#info').textContent = !name ? 'เลือกจังหวัดเพื่อดูสถานะการดำเนินงาน'
+    : active.has(name) ? `${name}: มีการดำเนินงาน (ข้อมูลตัวอย่าง)` : `${name}: ยังไม่มีข้อมูลการดำเนินงาน`;
+}
+
+// เมนูมือถือ และลิงก์ไปหน้าที่ยังไม่ได้ทำ
+const closeMenu = () => { $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded', 'false'); };
+$('.menu').onclick = () => $('.menu').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav').classList.contains('open')) { closeMenu(); $('.menu').focus(); } });
+let timer;
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-soon]')) return;
+  e.preventDefault();
+  $('.toast').textContent = 'ส่วนนี้ยังไม่อยู่ในต้นแบบหน้าแรก';
+  clearTimeout(timer);
+  timer = setTimeout(() => $('.toast').textContent = '', 3000);
+});
+</script>
+</body>
+</html>
